@@ -25,7 +25,28 @@ async function handleGenerateNewShortUrl(req, res) {
   }
 }
 
+//handler function to handle analytics
+async function handleGetAnalytics(req, res) {
+  const shortId = req.params.shortId;
+  
+  try {
+    const result = await URL.findOne({ shortId });
+    
+    // Check if URL exists
+    if (!result) {
+      return res.status(404).json({ error: 'Short URL not found' });
+    }
+    
+    return res.json({
+      totalClicks: result.visitHistory.length,
+      analytics: result.visitHistory,
+    });
+  } catch(err) {
+    return res.status(500).json({ error: 'Server error', message: err.message });
+  }
+}
+
 module.exports = {
   handleGenerateNewShortUrl,
-
+  handleGetAnalytics
 }
