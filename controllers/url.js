@@ -19,7 +19,11 @@ async function handleGenerateNewShortUrl(req, res) {
       redirectURL: body.url,
     });
 
-    return res.json({ id: shortId });
+    const allUrls = await URL.find({});
+    return res.render('home' , {
+      id : shortId,
+      urls : allUrls
+    })
   } catch(err) {
     return res.status(500).json({ error: 'Failed to create short URL', message: err.message });
   }

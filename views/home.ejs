@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <style>
+    body{
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+    
+    th, td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: left;
+    }
+    
+    th {
+      background-color: #667eea;
+      color: white;
+    }
+    
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+    
+    input[type="text"] {
+      padding: 8px;
+      width: 300px;
+      margin: 0 10px;
+    }
+    
+    button {
+      padding: 8px 20px;
+      background-color: #667eea;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    
+    button:hover {
+      background-color: #5568d3;
+    }
+    
+    .success-msg {
+      background-color: #d4edda;
+      color: #155724;
+      padding: 12px;
+      border-radius: 4px;
+      margin: 20px 0;
+    }
+  </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener</title>
+</head>
+<body>
+  <h1>🔗 URL Shortener</h1>
+  
+  <% if (locals.id) { %>
+    <div class="success-msg">
+      <p>✅ URL generated: <strong>http://localhost:8001/<%= id %></strong></p>
+    </div>
+  <% } %>
+  
+  <div class="form">
+    <form method="post" action="/url">
+      <label>Enter your original URL: </label>
+      <input type="text" placeholder="https://www.example.com" name="url" required>
+      <button type="submit">Generate</button>
+    </form>
+
+    <% if (locals.urls && urls.length > 0) { %>
+      <table>
+        <thead>
+          <tr>
+            <th>S. No</th>
+            <th>ShortID</th>
+            <th>Redirect</th>
+            <th>Clicks</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <% urls.forEach((url, index) => { %>
+            <tr>
+              <td><%= index+1 %></td>
+              <td><%= url.shortId %></td>
+              <td><%= url.redirectURL %></td>
+              <td><%= url.visitHistory.length %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    <% } %>
+  </div>
+</body>
+</html>
