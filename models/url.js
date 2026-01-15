@@ -14,7 +14,14 @@ const urlSchema = new mongoose.Schema({
   },
 
   visitHistory : [{ timestamp : { type: Number}}],
-}, {timestamps : true}
+
+  createdBy : {
+    type: mongoose.Schema.Types.ObjectId,
+    ref : "users",
+  },
+},
+   {timestamps : true} ,
+
 );
 
 const URL = mongoose.model("url" , urlSchema);

@@ -1,5 +1,6 @@
 const User = require('../models/user');
-
+const {v4 :uuidv4} = require('uuid');
+const { setUser } = require('../services/auth');
 async function handleUserSignUp(req,res){
   const {name , email , password} = req.body;
   await User.create({
@@ -19,8 +20,11 @@ async function handleUserLogin(req,res){
       error: "Invalid Username or Password",
     });
   
+  const sessionId = uuidv4();
+  //setting user with that cookie
+  setUser(sessionId,user);
+  res.cookie("uid" , sessionId);
   return res.redirect("/");
-
 }
 
 module.exports = {

@@ -17,6 +17,7 @@ async function handleGenerateNewShortUrl(req, res) {
     await URL.create({
       shortId: shortId,
       redirectURL: body.url,
+      createdBy: req.user._id,
     });
 
     const allUrls = await URL.find({});

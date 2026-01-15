@@ -7,6 +7,8 @@ const path = require('path');
 const urlRoute = require('./routes/url');
 const staticRoute = require('./routes/staticRouter');
 const userRoute = require('./routes/user');
+const cookieParser = require("cookie-parser");
+const { restrictToLoggedinUserOnly, checkAuth } = require("./middleware/auth");
 
 const app = express();
 const PORT = 8001;
@@ -14,6 +16,7 @@ const PORT = 8001;
 //middleware to parse JSON
 app.use(express.json());
 app.use(express.urlencoded({extended : false}));
+app.use(cookieParser());
 
 //setting the view engine
 app.set('view engine' , 'ejs');
@@ -24,9 +27,9 @@ app.set('views' , path.resolve('./views'));
 connectToMongoDB().then(()=>console.log('Connected to Mongo DB')).catch((err) => console.log(err));
 
 
-app.use('/url' , urlRoute);
+app.use('/url' ,restrictToLoggedinUserOnly, urlRoute);
 app.use('/user' , userRoute);
-app.use('/' , staticRoute);
+app.use('/' ,checkAuth , staticRoute);
 
 app.get('/:shortId' , async (req,res) => {
   const shortId = req.params.shortId;
