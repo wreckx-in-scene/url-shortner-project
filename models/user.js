@@ -20,6 +20,6 @@ const userSchema = new mongoose.Schema({
 }, {timestamps : true}
 );
 
-const USER = new mongoose.model('user' , userSchema);
+const User = new mongoose.model('user' , userSchema);
 
-module.exports = USER;
+module.exports = User;
